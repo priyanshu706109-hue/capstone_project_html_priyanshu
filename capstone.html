@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayFlex - Smart Payments</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --primary: #2864d7;
+    --dark: #173b78;
+    --light: #f4f7fc;
+    --text: #333;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: white;
+    color: var(--text);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    box-shadow: 0 2px 10px #ddd;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 65px 6%;
+    background: #f5f8ff;
+    gap: 35px;
+}
+
+.hero-content {
+    flex: 1;
+    animation: slide 1s ease;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.hero img {
+    width: 45%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.payments {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    padding: 25px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #eee;
+}
+
+.payments span {
+    font-size: 23px;
+    font-weight: bold;
+    color: #2859a5;
+}
+
+section {
+    padding: 55px 6%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--dark);
+    font-size: 26px;
+    margin-bottom: 35px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px #00000020;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.works {
+    background: #edf2fa;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.analytics {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.analytics img {
+    width: 50%;
+    border-radius: 12px;
+}
+
+.analytics-content {
+    flex: 1;
+}
+
+.analytics-content h2 {
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.analytics-content p {
+    line-height: 1.7;
+    color: #777;
+}
+
+.pricing {
+    background: #f7f9fd;
+}
+
+.price-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.price-card {
+    background: white;
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.price-card.featured {
+    border: 2px solid var(--primary);
+}
+
+.price-card h3 {
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 35px;
+    color: var(--primary);
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.price-card ul {
+    list-style: none;
+    line-height: 2.5;
+    margin: 20px 0;
+}
+
+.contact {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact form {
+    display: grid;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.contact textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact button {
+    font-size: 15px;
+}
+
+footer {
+    background: #173b78;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    .features,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .analytics img {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 40px 5%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .payments {
+        gap: 20px;
+    }
+
+    .payments span {
+        font-size: 18px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .price-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PayFlex</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="btn">Get Started</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Smart Payments. Simplified.</h1>
+        <p>
+            Seamless financial operations for your business.
+            Manage transactions, payments and accounts
+            easily with PayFlex.
+        </p>
+        <a href="#pricing" class="btn">Start Free Trial</a>
+        <a href="#features" class="btn">See Demo</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900"
+         alt="Business team working together">
+</section>
+
+<div class="payments">
+    <span>VISA</span>
+    <span>🔴 Mastercard</span>
+    <span>💳 PayPal</span>
+    <span>💠 Stripe</span>
+</div>
+
+<section id="features">
+    <h2 class="section-title">Powerful Features for Modern Businesses</h2>
+
+    <div class="features">
+
+        <article class="card">
+            <div class="icon">🔒</div>
+            <h3>Secure Transactions</h3>
+            <p>End-to-end encryption and fraud detection keep your payments safe and compliant.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🔗</div>
+            <h3>API Integration</h3>
+            <p>Easily connect PayFlex with your existing tools and automate workflows.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">📱</div>
+            <h3>Mobile App</h3>
+            <p>Manage payments and analytics on the go with our intuitive mobile app.</p>
+        </article>
+
+    </div>
+</section>
+
+<section class="works">
+    <h2 class="section-title">How It Works</h2>
+
+    <div class="steps">
+
+        <article class="card">
+            <div class="icon">📝</div>
+            <h3>Sign Up</h3>
+            <p>Create your free PayFlex account in minutes.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">🔐</div>
+            <h3>Connect Accounts</h3>
+            <p>Link your bank and business accounts securely.</p>
+        </article>
+
+        <article class="card">
+            <div class="icon">💸</div>
+            <h3>Start Transacting</h3>
+            <p>Send, receive and manage payments effortlessly.</p>
+        </article>
+
+    </div>
+</section>
+
+<section id="blog">
+    <div class="analytics">
+
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900"
+             alt="Business analytics dashboard">
+
+        <div class="analytics-content">
+            <h2>Gain Insights with Real-Time Analytics</h2>
+            <p>
+                Visualize your cash flow, monitor transactions,
+                and make data-driven decisions with our
+                advanced analytics dashboard.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+
+    <div class="price-cards">
+
+        <article class="price-card">
+            <h3>Basic</h3>
+            <div class="price">Free</div>
+            <ul>
+                <li>✔ Basic Transactions</li>
+                <li>✔ Secure Payments</li>
+                <li>✔ Basic Analytics</li>
+                <li>✔ Email Support</li>
+            </ul>
+            <a href="#contact" class="btn">Get Started</a>
+        </article>
+
+        <article class="price-card featured">
+            <h3>Pro</h3>
+            <div class="price">₹999</div>
+            <ul>
+                <li>✔ Unlimited Transactions</li>
+                <li>✔ Advanced Security</li>
+                <li>✔ Real-Time Analytics</li>
+                <li>✔ 24/7 Support</li>
+            </ul>
+            <a href="#contact" class="btn">Choose Pro</a>
+        </article>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact">
+        <form action="#">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer id="support">
+    <h2>PayFlex</h2>
+    <p>Smart Payments for Modern Businesses.</p>
+
+    <br>
+
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+
+    <p>© 2026 PayFlex. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
